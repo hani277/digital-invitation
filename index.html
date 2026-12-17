@@ -4,92 +4,454 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>کارت دعوت دیجیتال</title>
+<meta name="theme-color" content="#eaf5f5">
+<title>افتتاحیه گل یخ | دعوت‌نامه</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --ice: #eaf5f5;
+  --white: #fbffff;
+  --blue: #254bcb;
+  --dark: #142b36;
+  --lime: #c9ed69;
+  --coral: #f28e83;
+  --muted: #758b91;
+}
+
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  margin: 0;
-  min-height: 100vh;
+  background: var(--ice);
+  color: var(--dark);
+  font-family: 'Vazirmatn', sans-serif;
+  overflow-x: hidden;
+}
+
+button, a {
+  font-family: inherit;
+}
+
+.page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+
+/* Header */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0 30px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--blue);
+}
+
+.logo span {
+  color: var(--coral);
+}
+
+.top-tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  direction: ltr;
+}
+
+/* Hero */
+
+.hero {
+  min-height: 570px;
+  background: var(--white);
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 55px;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  background: var(--ice);
+  left: -100px;
+  top: 60px;
+  z-index: -1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: rise 1s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--lime);
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 27px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--dark);
+  border-radius: 50%;
+}
+
+.hero h1 {
+  font-size: clamp(60px, 9vw, 110px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--blue);
+  letter-spacing: -5px;
+}
+
+.hero h1 span {
+  color: var(--coral);
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 20px;
+  line-height: 2;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.3;
+  margin-top: 15px;
+  max-width: 390px;
+}
+
+.main-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--blue);
+  color: white;
+  padding: 15px 27px;
+  text-decoration: none;
+  border-radius: 40px;
+  margin-top: 27px;
+  font-size: 14px;
+  transition: .3s;
+  border: 0;
+  cursor: pointer;
+}
+
+.main-button:hover {
+  background: var(--dark);
+  transform: translateY(-4px);
+}
+
+/* Graphic flower */
+
+.flower-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 390px;
+  animation: float 5s ease-in-out infinite;
+}
+
+.flower-art svg {
+  width: 100%;
+  max-width: 410px;
+  overflow: visible;
+}
+
+.flower-caption {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  width: 105px;
+  height: 105px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: Tahoma, sans-serif;
-  background: linear-gradient(135deg, #f5e9df, #ead6c6);
-  color: #604638;
-  padding: 20px;
-}
-
-.card {
-  width: 100%;
-  max-width: 430px;
-  background: #fffaf4;
-  border: 1px solid #d9b98c;
-  border-radius: 22px;
-  padding: 35px 25px;
   text-align: center;
-  box-shadow: 0 15px 45px #80634a30;
+  font-size: 12px;
+  line-height: 1.8;
+  transform: rotate(-12deg);
 }
 
-.decor {
-  font-size: 42px;
-  margin-bottom: 15px;
+/* Section */
+
+.section {
+  padding: 75px 15px;
+  text-align: center;
 }
 
-h1 {
-  font-size: 27px;
-  color: #a87949;
-  margin: 15px 0;
+.section-label {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
-p {
-  line-height: 2.2;
-}
-
-.names {
-  font-size: 24px;
-  color: #9b7048;
-  margin: 25px 0;
-}
-
-.info {
-  background: #f5ede3;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 18px 0;
-}
-
-button {
-  background: #a87949;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 14px 28px;
-  font-size: 16px;
-  cursor: pointer;
+.section h2 {
+  font-size: clamp(25px, 5vw, 38px);
   margin-top: 15px;
+  font-weight: 800;
 }
 
-button:hover {
-  background: #805936;
+.section-text {
+  color: var(--muted);
+  line-height: 2.5;
+  max-width: 600px;
+  margin: 18px auto 0;
+  font-size: 14px;
 }
 
-#invitation {
-  display: none;
-  animation: appear 1s ease;
+/* Details */
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
 }
 
-@keyframes appear {
+.detail-card {
+  background: var(--white);
+  padding: 30px 15px;
+  border-radius: 22px;
+  text-align: center;
+  transition: .3s;
+}
+
+.detail-card:hover {
+  transform: translateY(-7px);
+}
+
+.detail-icon {
+  width: 54px;
+  height: 54px;
+  background: var(--ice);
+  color: var(--blue);
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  margin: auto auto 17px;
+  font-size: 24px;
+}
+
+.detail-card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.detail-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* Countdown */
+
+.countdown {
+  background: var(--dark);
+  color: white;
+  border-radius: 25px;
+  padding: 42px 20px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.countdown h2 {
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  direction: ltr;
+}
+
+.time-box {
+  min-width: 70px;
+}
+
+.time-box strong {
+  display: block;
+  color: var(--lime);
+  font-size: 30px;
+}
+
+.time-box span {
+  color: #c5d4d7;
+  font-size: 11px;
+}
+
+/* Footer */
+
+.footer {
+  background: var(--blue);
+  color: white;
+  border-radius: 27px;
+  text-align: center;
+  padding: 48px 20px;
+  margin-top: 60px;
+}
+
+.footer h2 {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.footer p {
+  color: #e2e9ff;
+  font-size: 13px;
+  line-height: 2.5;
+}
+
+.footer .main-button {
+  background: var(--lime);
+  color: var(--dark);
+}
+
+.copyright {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px 0 10px;
+  font-size: 11px;
+}
+
+/* Animations */
+
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+  .page {
+    padding: 13px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 35px 23px 20px;
+    text-align: center;
+    min-height: auto;
+  }
+
+  .hero::before {
+    width: 300px;
+    height: 300px;
+    left: -100px;
+    top: auto;
+    bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: 75px;
+    letter-spacing: -3px;
+  }
+
+  .hero-description {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .flower-art {
+    min-height: 300px;
+    margin-top: 15px;
+  }
+
+  .flower-art svg {
+    max-width: 300px;
+  }
+
+  .flower-caption {
+    width: 80px;
+    height: 80px;
+    font-size: 10px;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 55px 8px;
+  }
+
+  .timer {
+    gap: 6px;
+  }
+
+  .time-box {
+    min-width: 58px;
+  }
+
+  .time-box strong {
+    font-size: 24px;
+  }
+
+  .top-tag {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
@@ -97,54 +459,262 @@ button:hover {
 
 <body>
 
-<div class="card">
+<div class="page">
 
-  <div class="decor">✦ ❀ ✦</div>
+  <header class="topbar">
+    <div class="logo">گل <span>یخ</span></div>
+    <div class="top-tag">FLOWER • ART • LIFE</div>
+  </header>
 
-  <h1>دعوتید به یک جشن زیبا</h1>
+  <main>
 
-  <p>
-    با عشق و شادی منتظر حضور گرم شما هستیم.
-  </p>
+    <section class="hero">
 
-  <button onclick="openInvitation()">
-    مشاهده دعوت‌نامه
-  </button>
+      <div class="hero-content">
 
-  <div id="invitation">
+        <div class="eyebrow">
+          دعوت‌نامه ویژه افتتاحیه
+        </div>
 
-    <div class="names">
-      نام میزبان
-    </div>
+        <h1>گل <span>یخ</span></h1>
 
-    <p>
-      حضور شما زیبایی جشن ما را دوچندان می‌کند.
-    </p>
+        <p class="hero-subtitle">
+          زیبایی، از یک گل آغاز می‌شود.
+        </p>
 
-    <div class="info">
-      📅 تاریخ مراسم: تاریخ موردنظر
-    </div>
+        <p class="hero-description">
+          با افتخار شما را به جشن افتتاحیه گل‌فروشی گل یخ دعوت می‌کنیم.
+          بیایید در کنار هم، آغاز یک دنیای تازه از رنگ و عطر و زیبایی را جشن بگیریم.
+        </p>
 
-    <div class="info">
-      🕒 ساعت: ساعت مراسم
-    </div>
+        <a href="#details" class="main-button">
+          مشاهده جزئیات مراسم
+          <span>←</span>
+        </a>
 
-    <div class="info">
-      📍 مکان: آدرس مراسم
-    </div>
+      </div>
 
-    <p>
-      منتظر دیدار شما هستیم ❤️
-    </p>
+      <div class="flower-art">
 
+        <svg viewBox="0 0 400 430" xmlns="http://www.w3.org/2000/svg">
+
+          <circle cx="200" cy="210" r="160" fill="#eaf5f5"/>
+
+          <path d="M195 235 C185 300 240 335 210 405"
+                fill="none" stroke="#718e66" stroke-width="9"
+                stroke-linecap="round"/>
+
+          <path d="M208 330 C125 270 95 330 175 355"
+                fill="#a9c28a"/>
+
+          <path d="M208 350 C285 275 320 320 230 375"
+                fill="#c9ed69"/>
+
+          <g transform="translate(200 170)">
+
+            <ellipse cx="0" cy="-75" rx="37" ry="76"
+                     fill="#254bcb"/>
+
+            <ellipse cx="0" cy="-75" rx="37" ry="76"
+                     fill="#f28e83" transform="rotate(60)"/>
+
+            <ellipse cx="0" cy="-75" rx="37" ry="76"
+                     fill="#c9ed69" transform="rotate(120)"/>
+
+            <ellipse cx="0" cy="-75" rx="37" ry="76"
+                     fill="#254bcb" transform="rotate(180)"/>
+
+            <ellipse cx="0" cy="-75" rx="37" ry="76"
+                     fill="#f28e83" transform="rotate(240)"/>
+
+            <ellipse cx="0" cy="-75" rx="37" ry="76"
+                     fill="#c9ed69" transform="rotate(300)"/>
+
+            <circle r="34" fill="#f4e7b1"/>
+            <circle r="20" fill="#d6a84f"/>
+            <circle r="8" fill="#142b36"/>
+
+          </g>
+
+          <circle cx="65" cy="100" r="9" fill="#c9ed69"/>
+          <circle cx="325" cy="115" r="13" fill="#f28e83"/>
+          <circle cx="305" cy="300" r="7" fill="#254bcb"/>
+
+          <path d="M70 235 Q105 195 130 220"
+                fill="none" stroke="#c9ed69"
+                stroke-width="5" stroke-linecap="round"/>
+
+        </svg>
+
+        <div class="flower-caption">
+          یک شروع
+          <br>
+          پر از زیبایی
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section" id="details">
+
+      <div class="section-label">A NEW BEGINNING</div>
+
+      <h2>در کنار ما باشید</h2>
+
+      <p class="section-text">
+        حضور گرم شما، آغاز این مسیر زیبا را برای ما خاطره‌انگیزتر می‌کند.
+        مشتاق دیدار شما در افتتاحیه گل یخ هستیم.
+      </p>
+
+    </section>
+
+    <section class="details">
+
+      <div class="detail-card">
+        <div class="detail-icon">◷</div>
+        <h3>زمان افتتاحیه</h3>
+        <p id="event-date">تاریخ مراسم به‌زودی اعلام می‌شود</p>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-icon">✳</div>
+        <h3>ساعت مراسم</h3>
+        <p id="event-time">ساعت مراسم به‌زودی اعلام می‌شود</p>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-icon">⌖</div>
+        <h3>نشانی گل‌فروشی</h3>
+        <p id="event-address">آدرس گل‌فروشی گل یخ</p>
+      </div>
+
+    </section>
+
+    <section class="countdown">
+
+      <h2>تا شروع یک دنیای تازه</h2>
+
+      <div class="timer">
+
+        <div class="time-box">
+          <strong id="days">--</strong>
+          <span>روز</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="hours">--</strong>
+          <span>ساعت</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="minutes">--</strong>
+          <span>دقیقه</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="seconds">--</strong>
+          <span>ثانیه</span>
+        </div>
+
+      </div>
+
+      <p id="countdown-message" style="margin-top:20px;font-size:12px;color:#c5d4d7">
+        منتظر اعلام تاریخ افتتاحیه هستیم.
+      </p>
+
+    </section>
+
+    <footer class="footer">
+
+      <h2>گل یخ</h2>
+
+      <p>
+        جایی برای شکوفایی زیبایی‌ها
+        <br>
+        منتظر دیدار شما هستیم.
+      </p>
+
+      <a class="main-button" id="map-link"
+         href="https://www.google.com/maps"
+         target="_blank" rel="noopener">
+        مشاهده موقعیت مکانی
+      </a>
+
+    </footer>
+
+  </main>
+
+  <div class="copyright">
+    طراحی و اجرای کارت دعوت دیجیتال گل یخ
   </div>
 
 </div>
 
 <script>
-function openInvitation() {
-  document.getElementById("invitation").style.display = "block";
+
+/* تنظیمات اختصاصی مراسم */
+
+const invitation = {
+
+  date: "",
+
+  time: "به‌زودی اعلام می‌شود",
+
+  address: "آدرس گل‌فروشی گل یخ",
+
+  map: "https://www.google.com/maps"
+
+};
+
+/* نمایش اطلاعات */
+
+document.getElementById("event-time").textContent =
+  invitation.time;
+
+document.getElementById("event-address").textContent =
+  invitation.address;
+
+document.getElementById("map-link").href =
+  invitation.map;
+
+/* شمارش معکوس */
+
+function updateCountdown() {
+
+  if (!invitation.date) return;
+
+  const target = new Date(invitation.date).getTime();
+  const now = new Date().getTime();
+  const distance = target - now;
+
+  if (isNaN(target)) return;
+
+  if (distance <= 0) {
+    document.getElementById("countdown-message").textContent =
+      "روز افتتاحیه فرا رسیده است! 🌸";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  document.getElementById("hours").textContent =
+    Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((distance / (1000 * 60)) % 60);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((distance / 1000) % 60);
+
+  document.getElementById("countdown-message").textContent =
+    "لحظه‌شماری برای دیدار شما...";
 }
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
 </script>
 
 </body>
