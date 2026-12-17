@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کارت دعوت دیجیتال</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Tahoma, sans-serif;
+  background: linear-gradient(135deg, #f5e9df, #ead6c6);
+  color: #604638;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  background: #fffaf4;
+  border: 1px solid #d9b98c;
+  border-radius: 22px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 15px 45px #80634a30;
+}
+
+.decor {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 27px;
+  color: #a87949;
+  margin: 15px 0;
+}
+
+p {
+  line-height: 2.2;
+}
+
+.names {
+  font-size: 24px;
+  color: #9b7048;
+  margin: 25px 0;
+}
+
+.info {
+  background: #f5ede3;
+  border-radius: 14px;
+  padding: 12px;
+  margin: 18px 0;
+}
+
+button {
+  background: #a87949;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #805936;
+}
+
+#invitation {
+  display: none;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="decor">✦ ❀ ✦</div>
+
+  <h1>دعوتید به یک جشن زیبا</h1>
+
+  <p>
+    با عشق و شادی منتظر حضور گرم شما هستیم.
+  </p>
+
+  <button onclick="openInvitation()">
+    مشاهده دعوت‌نامه
+  </button>
+
+  <div id="invitation">
+
+    <div class="names">
+      نام میزبان
+    </div>
+
+    <p>
+      حضور شما زیبایی جشن ما را دوچندان می‌کند.
+    </p>
+
+    <div class="info">
+      📅 تاریخ مراسم: تاریخ موردنظر
+    </div>
+
+    <div class="info">
+      🕒 ساعت: ساعت مراسم
+    </div>
+
+    <div class="info">
+      📍 مکان: آدرس مراسم
+    </div>
+
+    <p>
+      منتظر دیدار شما هستیم ❤️
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+function openInvitation() {
+  document.getElementById("invitation").style.display = "block";
+}
+</script>
+
+</body>
+</html>
